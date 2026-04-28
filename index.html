@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multiplication Game</title>
+
+<style>
+body {
+    font-family: 'Comic Sans MS', Arial, sans-serif;
+    background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    margin: 0;
+    text-align: center;
+}
+
+#gameBox {
+    background: #fff;
+    padding: 20px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 360px;
+    margin: 25px auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    border: 5px solid #ffcc00;
+}
+
+.school-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #ff5722;
+    margin-bottom: 10px;
+}
+
+#robot {
+    font-size: 65px;
+    margin: 10px 0;
+    transition: transform 0.3s;
+}
+
+.jump {
+    transform: translateY(-45px);
+}
+
+#question {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+input {
+    padding: 10px;
+    font-size: 16px;
+    width: 70%;
+    border-radius: 10px;
+    border: 2px solid #66a6ff;
+    margin-bottom: 10px;
+}
+
+.options button {
+    display: block;
+    width: 100%;
+    margin: 6px 0;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background: #e3f2fd;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.options button:hover {
+    background: #bbdefb;
+}
+
+.correct {
+    background: #4CAF50 !important;
+    color: white;
+}
+
+.wrong {
+    background: #f44336 !important;
+    color: white;
+}
+
+#message {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.whatsapp-box {
+    margin-top: 15px;
+    background: #25D366;
+    color: white;
+    padding: 10px;
+    border-radius: 12px;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+    #robot {
+        font-size: 55px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="gameBox">
+
+    <div class="school-name">🏫 SHAHEEN SCHOOL & <br>COACHING CENTER</div>
+
+    <div id="robot">🤖</div>
+
+    <div id="question"></div>
+
+    <input type="number" id="inputAnswer" placeholder="Write your answer">
+
+    <div class="options" id="options"></div>
+
+    <div id="message"></div>
+
+    <div class="whatsapp-box">
+        🟢 +92 313-8682068 
+        📍 New Miana Pura West Sialkot
+    </div>
+
+</div>
+
+<script>
+let correctAnswer;
+
+function generateQuestion() {
+    let num1 = Math.floor(Math.random() * 10) + 1;
+    let num2 = Math.floor(Math.random() * 10) + 1;
+
+    correctAnswer = num1 * num2;
+    document.getElementById("question").innerText = num1 + " × " + num2 + " = ?";
+    document.getElementById("message").innerText = "";
+    document.getElementById("inputAnswer").value = "";
+
+    let options = [correctAnswer];
+
+    while (options.length < 3) {
+        let wrong = Math.floor(Math.random() * 100);
+        if (!options.includes(wrong)) {
+            options.push(wrong);
+        }
+    }
+
+    options.sort(() => Math.random() - 0.5);
+
+    let html = "";
+    options.forEach(opt => {
+        html += `<button onclick="checkAnswer(${opt}, this)">${opt}</button>`;
+    });
+
+    document.getElementById("options").innerHTML = html;
+}
+
+function checkAnswer(selected, btn=null) {
+    let inputVal = Number(document.getElementById("inputAnswer").value);
+    let robot = document.getElementById("robot");
+
+    if (selected === correctAnswer || inputVal === correctAnswer) {
+        document.getElementById("message").innerText = "🎉 Correct!";
+        if(btn) btn.classList.add("correct");
+
+        robot.classList.add("jump");
+
+        setTimeout(() => {
+            robot.classList.remove("jump");
+            generateQuestion();
+        }, 800);
+
+    } else {
+        document.getElementById("message").innerText = "❌ Try Again!";
+        if(btn) btn.classList.add("wrong");
+    }
+}
+
+generateQuestion();
+</script>
+
+</body>
+</html>
